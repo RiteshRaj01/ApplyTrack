@@ -27,6 +27,30 @@ ApplyTrack is a modern job application tracking dashboard built using React and 
 
 https://apply-track-topaz.vercel.app 
 
+## Screenshots
+
+### Dashboard/Overview
+![Dashboard](public/Overview_Complete.png) 
+
+### Analytics
+![Analytics](public/Analytics_page.png)
+
+### Login Page
+![Login](public/SignUp%20&%20Login_Page.png)
+
+### Application Page
+![Analytics](public/Application_Page.png)
+
+### Chart
+![Analytics](public/Application_Charts.png)
+
+### Light & Dark Theme
+![Analytics](public/Light%20&%20Dark_Theme.png)
+
+### Edit & Delete 
+![Analytics](public/Edit%20&%20Delete.png) 
+
+
 ## Installation
 
 ```bash
