@@ -1,19 +1,36 @@
+import { BrowserRouter, Routes, Route, useLocation, } from "react-router-dom";
+
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+
 import { useEffect, useState } from "react"
 import Navbar from "./components/Navbar"
 import Sidebar from "./components/Sidebar"
+
+import ProtectedRoute from "./components/ProtectedRoute";
 
 import Dashboard from "./pages/Dashboard"
 import Overview from "./pages/Overview"
 import Applications from "./pages/Applications"
 import Analytics from "./pages/Analytics"
 
-import { BrowserRouter, Routes, Route } from "react-router-dom"
 
-function App() {
+function AppContent() {
+
+  const location = useLocation();
+
+  const hideLayout = 
+    location.pathname === "/login" || 
+    location.pathname === "/signup";
 
   const [jobs, setJobs] = useState(() => {
 
-    const savedJobs = localStorage.getItem("jobs")
+    const currentUser =
+      localStorage.getItem("currentUser");
+
+    const savedJobs = localStorage.getItem(
+      `jobs-${currentUser}`
+    ); 
 
     return savedJobs ? JSON.parse(savedJobs) : []
 
@@ -29,9 +46,12 @@ function App() {
 
   useEffect(() => {
 
+    const currentUser =
+      localStorage.getItem("currentUser");
+
     localStorage.setItem(
-      "jobs",
-      JSON.stringify(jobs)
+      `jobs-${currentUser}`,
+      JSON.stringify(jobs) 
     )
 
   }, [jobs])
@@ -46,6 +66,20 @@ function App() {
     )
 
   }, [darkMode])
+
+  useEffect(() => {
+
+  const currentUser =
+    localStorage.getItem("currentUser");
+
+  const savedJobs =
+    localStorage.getItem(`jobs-${currentUser}`);
+
+  setJobs(
+    savedJobs ? JSON.parse(savedJobs) : []
+  );
+
+}, [location.pathname]); 
 
   const addJob = (job, editingIndex) => {
 
@@ -76,7 +110,7 @@ function App() {
 
   return (
 
-    <BrowserRouter>
+    
 
       <div
         className={
@@ -86,27 +120,43 @@ function App() {
         }
       >
 
-        <Navbar
-          darkMode={darkMode}
-          setDarkMode={setDarkMode}
-        />
+        {!hideLayout && (
+          <Navbar
+            darkMode={darkMode}
+            setDarkMode={setDarkMode}
+          />
+        )} 
 
         <div className="flex flex-col md:flex-row">
 
-          <Sidebar />
+         {!hideLayout && <Sidebar />} 
 
           <div className="flex-1 p-6">
 
             <Routes>
 
+              
+              <Route
+                path="/login"
+                element={<Login />}
+              />
+
+              
+              <Route
+                path="/signup"
+                element={<Signup />}
+              />
+
               <Route
                 path="/"
                 element={
-                  <Dashboard
-                    jobs={jobs}
-                    addJob={addJob}
-                    deleteJob={deleteJob}
-                  />
+                  <ProtectedRoute>
+                    <Dashboard
+                      jobs={jobs}
+                      addJob={addJob}
+                      deleteJob={deleteJob}
+                    />
+                  </ProtectedRoute>
                 }
               />
 
@@ -139,9 +189,19 @@ function App() {
 
       </div>
 
-    </BrowserRouter>
+    
 
   )
 }
 
-export default App 
+function App() {
+
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
+  )
+
+}
+
+export default App
