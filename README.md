@@ -1,16 +1,43 @@
-# React + Vite
+# ApplyTrack
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ApplyTrack is a modern job application tracking dashboard built using React and Vite. It helps users manage job applications, track statuses, and view analytics through an interactive and responsive UI.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- User Authentication (Signup/Login)
+- Protected Routes
+- Multi-user localStorage Support
+- Add, Edit & Delete Applications
+- Analytics Dashboard
+- Pie Charts using Recharts
+- Search & Filter Functionality
+- Dark Mode
+- Responsive Design
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- Vite
+- Tailwind CSS
+- React Router DOM
+- Recharts
+- LocalStorage
 
-## Expanding the ESLint configuration
+## Live Demo
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+https://apply-track-topaz.vercel.app 
+
+## Installation
+
+```bash
+npm install
+npm run dev
+```
+
+## Future Improvements
+
+- Spring Boot Backend
+- MySQL Database
+- JWT Authentication
+- Cloud Deployment
+- CSV Export
